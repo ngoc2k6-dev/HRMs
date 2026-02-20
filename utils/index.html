@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HR Management Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: ['class', '[data-theme="dark"]'],
+        theme: {
+          extend: {
+            colors: {
+              navy: '#2C3E50',
+              amber: '#E67E22',
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary-navy: #2C3E50;
+        --accent-amber: #E67E22;
+        --background-color: #F8F9FA;
+        --card-bg: #FFFFFF;
+        --text-primary: #34495E;
+        --text-secondary: #7F8C8D;
+        --border-color: #EAECF0;
+        --light-navy-bg: #34495E;
+
+        --sidebar-width: 260px;
+        --header-height: 60px;
+        
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+        --shadow-lg: 0 15px 30px -5px rgba(0, 0, 0, 0.1), 0 5px 15px -5px rgba(0, 0, 0, 0.08);
+        
+        --progress-color-1: #2ECC71;
+        --progress-color-2: #3498DB;
+        --progress-color-3: #E67E22;
+        --progress-color-4: #F1C40F;
+        --progress-color-5: #9B59B6;
+
+        --shift-day-bg: #D1FAE5;
+        --shift-day-text: #065F46;
+        --shift-night-bg: #4338CA;
+        --shift-night-text: #EEF2FF;
+        
+        /* Tree Connector Colors - HIDDEN per request */
+        --tree-line-color: transparent; 
+        --tree-line-width: 0px; 
+      }
+      
+      html[data-theme='dark'] {
+        --primary-navy: #ECF0F1;
+        --accent-amber: #E67E22;
+        --background-color: #111827;
+        --card-bg: #1f2937;
+        --text-primary: #F8F9FA;
+        --text-secondary: #9ca3af;
+        --border-color: #374151;
+        --light-navy-bg: #34495E;
+
+        --shift-day-bg: #064E3B;
+        --shift-day-text: #A7F3D0;
+        --shift-night-bg: #3730A3;
+        --shift-night-text: #C7D2FE;
+        
+        --tree-line-color: transparent;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--background-color);
+        color: var(--text-primary);
+        margin: 0;
+        transition: background-color 0.3s, color 0.3s;
+      }
+
+      .app-container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      .main-content {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        transition: margin-left 0.3s ease;
+        margin-left: var(--sidebar-width);
+      }
+      
+      .page-content {
+        padding: 24px;
+        flex-grow: 1;
+        overflow-y: auto;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: var(--sidebar-width);
+        background-color: #2C3E50; /* Keep Sidebar Dark Navy in both modes for specific aesthetic */
+        border-right: 1px solid var(--border-color);
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 16px;
+        transition: transform 0.3s ease, background-color 0.3s, border-color 0.3s;
+        z-index: 2000; /* Đảm bảo nổi trên cùng */
+      }
+      html[data-theme='dark'] .sidebar {
+          background-color: #111827; /* Darker in dark mode */
+          border-right: 1px solid #374151;
+      }
+
+      .sidebar-header {
+        padding: 16px 8px;
+        margin-bottom: 16px;
+      }
+      .sidebar-header h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #FFFFFF;
+      }
+      .sidebar-nav .nav-group-title {
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #BDC3C7;
+        padding: 8px;
+        margin-top: 16px;
+      }
+      .sidebar-nav ul { list-style: none; padding: 0; margin: 0; }
+      .sidebar-nav li button {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 8px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        font-size: 0.95rem;
+        color: #ECF0F1;
+        font-weight: 500;
+        transition: background-color 0.2s, color 0.2s;
+        text-align: left;
+      }
+      .sidebar-nav li button .icon { margin-right: 12px; }
+      .sidebar-nav li button:hover { background-color: var(--light-navy-bg); color: white; }
+      .sidebar-nav li.active button { background-color: var(--accent-amber); color: white; }
+
+      /* Header */
+      .header {
+        height: var(--header-height);
+        background-color: var(--card-bg);
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        flex-shrink: 0;
+        box-shadow: var(--shadow-sm);
+        transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+      }
+      .header-title { font-size: 1.25rem; font-weight: 600; }
+      .header-actions { display: flex; align-items: center; gap: 16px; }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .sidebar { transform: translateX(-100%); }
+        .sidebar.open { transform: translateX(0); }
+        .main-content { margin-left: 0; }
+      }
+
+      @media (max-width: 768px) {
+        /* Sidebar không còn bị ẩn hoàn toàn bởi display: none */
+        .sidebar { display: flex; } 
+        .main-content { margin-left: 0; }
+        .page-content { padding: 16px; padding-bottom: 24px; }
+        
+        /* Ẩn hoàn toàn bottom-nav */
+        .bottom-nav {
+          display: none !important;
+        }
+
+        .employee-detail-layout { grid-template-columns: 1fr; }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react/jsx-runtime": "https://esm.sh/react@18.2.0/jsx-runtime",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "react-dom": "https://esm.sh/react-dom@18.2.0",
+    "@google/genai": "https://esm.sh/@google/genai",
+    "recharts": "https://esm.sh/recharts@2.12.7?external=react,react-dom",
+    "xlsx": "https://esm.sh/xlsx@0.18.5",
+    "html-to-image": "https://esm.sh/html-to-image@1.11.11",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

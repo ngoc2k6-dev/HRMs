@@ -1,0 +1,7 @@
+{
+  "name": "Remix: Remix: Human Resource Management Dashboard",
+  "description": "An interactive dashboard to visualize and manage company human resources data, including employee overviews, detailed profiles, and a comprehensive staff list.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
